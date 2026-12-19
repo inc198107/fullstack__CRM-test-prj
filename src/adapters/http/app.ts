@@ -10,6 +10,7 @@ import { createAuthRouter } from "./routes/auth";
 import { createCategoryRouter } from "./routes/category";
 import { createOrdersRouter } from "./routes/orders";
 import { createPositionRouter } from "./routes/position";
+import { createUsersRouter } from "./routes/users";
 import type { AuthController } from "./controllers/auth";
 
 export interface HttpApplicationDependencies {
@@ -30,6 +31,7 @@ export function createHttpApplication({ passport, authController }: HttpApplicat
   app.use("/api/category", createCategoryRouter(passport));
   app.use("/api/orders", createOrdersRouter());
   app.use("/api/position", createPositionRouter());
+  app.use("/api/users", createUsersRouter());
   app.use(errorHandler);
   return app;
 }
