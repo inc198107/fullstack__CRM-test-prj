@@ -1,0 +1,18 @@
+{
+  "enabledPlugins": {
+    "sdd-engineering@digest-marketplace": true,
+    "research-tools@digest-marketplace": true,
+    "architecture-review@digest-marketplace": true,
+    "frontend-kit@digest-marketplace": true,
+    "backend-kit@digest-marketplace": true,
+    "ts-quality@digest-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "digest-marketplace": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/inc198107/digest-marketplace.git"
+      }
+    }
+  }
+}

@@ -11,13 +11,19 @@ import { createCategoryRouter } from "./routes/category";
 import { createOrdersRouter } from "./routes/orders";
 import { createPositionRouter } from "./routes/position";
 import type { AuthController } from "./controllers/auth";
+import type { CategoryController } from "./controllers/category";
 
 export interface HttpApplicationDependencies {
   passport: PassportStatic;
   authController: AuthController;
+  categoryController: CategoryController;
 }
 
-export function createHttpApplication({ passport, authController }: HttpApplicationDependencies): express.Express {
+export function createHttpApplication({
+  passport,
+  authController,
+  categoryController,
+}: HttpApplicationDependencies): express.Express {
   const app = express();
   app.use(morgan("dev"));
   app.use(bodyParser.urlencoded({ extended: true }));
@@ -27,7 +33,7 @@ export function createHttpApplication({ passport, authController }: HttpApplicat
 
   app.use("/api/auth", createAuthRouter(authController));
   app.use("/api/analytics", createAnalyticsRouter());
-  app.use("/api/category", createCategoryRouter(passport));
+  app.use("/api/category", createCategoryRouter(passport, categoryController));
   app.use("/api/orders", createOrdersRouter());
   app.use("/api/position", createPositionRouter());
   app.use(errorHandler);

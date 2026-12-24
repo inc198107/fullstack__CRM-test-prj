@@ -159,7 +159,7 @@ test("category GET remains protected by the configured passport adapter", async 
   configurePassport(passport, { findById: async () => null }, process.env.JWT_SECRET);
   const app = express();
   app.use(passport.initialize());
-  app.use("/api/category", createCategoryRouter(passport));
+  app.use("/api/category", createCategoryRouter(passport, { getAll: (_req, res) => res.status(200).json([]) }));
   const response = await request(app, "/api/category/");
   assert.equal(response.status, 401);
 });
